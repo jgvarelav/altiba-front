@@ -1,0 +1,23 @@
+<footer class="relative overflow-hidden bg-altiba-banner rounded-none! text-white">
+  <!-- Franja con los colores de la marca -->
+  <div class="flex h-1.5">
+    <span class="flex-1 bg-altiba-coral"></span>
+    <span class="flex-1 bg-altiba-teal"></span>
+    <span class="flex-1 bg-altiba-gold"></span>
+  </div>
+
+  <!-- El padding inferior deja espacio a los botones flotantes ("En vivo" y
+       "Volver arriba") para que no tapen el texto. -->
+  <div
+    class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 pt-6 pb-24 text-sm text-white/80 sm:text-base md:flex-row md:pb-6 md:pr-24 md:pl-36 lg:px-36"
+  >
+    <a [routerLink]="['/']" class="shrink-0">
+      <img src="Altiba.png" alt="Altiba" class="h-8 w-auto" />
+    </a>
+    <p class="text-center">© {{ year }} Altiba Conecta Lab. Todos los derechos reservados.</p>
+    <p class="flex shrink-0 items-center gap-2.5">
+      Desarrollado por
+      <img src="jv-logo.png" alt="JV" class="h-10 w-auto brightness-0 invert" />
+    </p>
+  </div>
+</footer>

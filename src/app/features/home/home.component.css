@@ -65,7 +65,7 @@
     border: 1px solid rgb(255 255 255 / 0.8);
     border-radius: 0.75rem;
     background: linear-gradient(to bottom, rgb(255 255 255 / 0.9), rgb(226 232 240 / 0.6));
-    box-shadow: 0 18px 30px -12px rgb(15 36 24 / 0.25);
+    box-shadow: 0 18px 30px -12px rgb(11 34 31 / 0.25);
     transform: perspective(700px) rotateX(55deg);
   }
 }

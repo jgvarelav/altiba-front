@@ -1,0 +1,28 @@
+# Railway provides PORT and handles HTTPS in front of this container.
+# STRAPI_URL is the backend's address, e.g. http://altiba-back.railway.internal:1337
+# (private network) or its public https URL.
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	encode zstd gzip
+
+	@backend path /api/* /uploads/*
+	handle @backend {
+		reverse_proxy {$STRAPI_URL} {
+			header_up Host {upstream_hostport}
+		}
+	}
+
+	handle {
+		root * /srv
+		# Hashed build files never change: cache them for a year.
+		@assets path *.js *.css *.woff2
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		# Angular routes (/eventos, /emprendimientos/...) fall back to index.html.
+		try_files {path} /index.html
+		file_server
+	}
+}

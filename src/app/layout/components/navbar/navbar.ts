@@ -116,6 +116,19 @@ export class Navbar {
     this.scrolled.set(window.scrollY > 8);
   }
 
+  @HostListener('window:keydown', ['$event'])
+  handleKeyboardShortcuts(event: KeyboardEvent): void {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      const inputEl = document.querySelector<HTMLInputElement>('input[type="search"]');
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.select();
+      }
+      this.onSearchFocus();
+    }
+  }
+
   readonly faBars = faBars;
   readonly faMagnifyingGlass = faMagnifyingGlass;
   readonly faHeadset = faHeadset;

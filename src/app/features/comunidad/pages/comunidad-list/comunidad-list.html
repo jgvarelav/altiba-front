@@ -1,88 +1,216 @@
-<section class="bg-altiba-banner">
+<section class="bg-altiba-banner relative overflow-hidden">
   <div
-    class="mx-auto flex max-w-7xl flex-col items-start gap-4 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"
+    class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-altiba-teal/25 blur-3xl"
+  ></div>
+
+  <div
+    class="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8 relative"
   >
     <div>
-      <p class="flex items-center gap-2 text-sm font-semibold text-altiba-green">
-        <fa-icon [icon]="faUserGroup" /> Foro de la comunidad
-      </p>
-      <h1 class="mt-2 text-3xl font-extrabold text-white">Comparte, pregunta y conecta</h1>
-      <p class="mt-2 max-w-xl text-white/70">
-        Un espacio para conversar sobre emprendimiento rural, resolver dudas entre pares y celebrar
-        logros.
+      <span
+        class="inline-flex items-center gap-2 rounded-full bg-black/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-teal-100 backdrop-blur-sm ring-1 ring-white/15"
+      >
+        <fa-icon [icon]="faUserGroup" class="text-altiba-teal text-sm" /> Espacio Colaborativo
+      </span>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold text-white">
+        Foro de la Comunidad Altiba
+      </h1>
+      <p class="mt-2 max-w-xl text-white/85">
+        Comparte ideas, haz preguntas sobre buenas prácticas, resuelve dudas entre pares y conecta con otros emprendedores.
       </p>
     </div>
+
     @if (currentUser()) {
       <a
         [routerLink]="['/', 'comunidad', 'crear']"
-        class="flex shrink-0 items-center gap-2 rounded-full btn-primary px-5 py-2.5 text-sm font-semibold text-white active:scale-95"
+        class="flex shrink-0 items-center gap-2 rounded-full btn-primary px-6 py-3 text-sm font-semibold text-white shadow-xl hover:scale-105 active:scale-95 transition-transform"
       >
-        <fa-icon [icon]="faPlus" /> Nueva publicación
+        <fa-icon [icon]="faPlus" /> Nueva conversación
       </a>
     }
   </div>
 </section>
 
-<div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <!-- Interactive Navigation & Filter Bar -->
+  <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 rounded-2xl bg-white p-3.5 sm:p-4 shadow-sm border border-gray-100">
+    <!-- Live Search -->
+    <div class="relative flex-1">
+      <fa-icon
+        [icon]="faMagnifyingGlass"
+        class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"
+      />
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Buscar debates, preguntas o usuarios..."
+        class="w-full rounded-full border border-gray-200 bg-gray-50/50 py-2 pl-9 pr-9 text-sm text-altiba-dark placeholder:text-gray-400 focus:bg-white focus:border-altiba-green focus:ring-2 focus:ring-altiba-green/20 focus:outline-none transition-all"
+      />
+      @if (searchQuery()) {
+        <button
+          type="button"
+          (click)="searchQuery.set('')"
+          class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1"
+          title="Borrar búsqueda"
+        >
+          <fa-icon [icon]="faXmark" class="text-xs" />
+        </button>
+      }
+    </div>
+
+    <!-- Interactive Tabs -->
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 shrink-0">
+      <button
+        type="button"
+        (click)="activeTab.set('recientes')"
+        class="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer"
+        [class.bg-altiba-dark]="activeTab() === 'recientes'"
+        [class.text-white]="activeTab() === 'recientes'"
+        [class.bg-gray-100]="activeTab() !== 'recientes'"
+        [class.text-gray-600]="activeTab() !== 'recientes'"
+      >
+        <fa-icon [icon]="faClock" />
+        <span>Más recientes</span>
+      </button>
+
+      <button
+        type="button"
+        (click)="activeTab.set('comentadas')"
+        class="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer"
+        [class.bg-altiba-dark]="activeTab() === 'comentadas'"
+        [class.text-white]="activeTab() === 'comentadas'"
+        [class.bg-gray-100]="activeTab() !== 'comentadas'"
+        [class.text-gray-600]="activeTab() !== 'comentadas'"
+      >
+        <fa-icon [icon]="faFire" />
+        <span>Más comentadas</span>
+      </button>
+
+      @if (currentUser()) {
+        <button
+          type="button"
+          (click)="activeTab.set('propias')"
+          class="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer"
+          [class.bg-altiba-dark]="activeTab() === 'propias'"
+          [class.text-white]="activeTab() === 'propias'"
+          [class.bg-gray-100]="activeTab() !== 'propias'"
+          [class.text-gray-600]="activeTab() !== 'propias'"
+        >
+          <fa-icon [icon]="faUser" />
+          <span>Mis publicaciones</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Content / Grid -->
   @if (loading()) {
-    <p class="text-gray-500">Cargando...</p>
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      @for (n of [1, 2, 3, 4]; track n) {
+        <app-skeleton-card type="post" />
+      }
+    </div>
   } @else if (errorMessage()) {
-    <p class="text-red-600">{{ errorMessage() }}</p>
-  } @else if (publicaciones().length === 0) {
-    <div class="rounded-2xl border border-dashed border-gray-200 bg-white p-10 text-center">
-      <fa-icon [icon]="faComments" class="text-3xl text-gray-300" />
-      <p class="mt-3 text-gray-500">Todavía no hay publicaciones. ¡Sé el primero en escribir!</p>
+    <div class="mt-8 rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700">
+      <p class="font-semibold">{{ errorMessage() }}</p>
+    </div>
+  } @else if (filteredPublicaciones().length === 0) {
+    <div class="mt-8 rounded-3xl border border-dashed border-gray-200 bg-white p-12 text-center">
+      <fa-icon [icon]="faComments" class="text-4xl text-gray-300" />
+      <h3 class="mt-4 text-lg font-bold text-altiba-dark">No hay publicaciones con estos filtros</h3>
+      <p class="mt-1 text-sm text-gray-500 max-w-sm mx-auto">
+        Intenta buscando con otras palabras o sé el primero en iniciar un debate en la comunidad.
+      </p>
+      @if (currentUser()) {
+        <a
+          [routerLink]="['/', 'comunidad', 'crear']"
+          class="mt-5 inline-block rounded-full btn-primary px-5 py-2.5 text-xs font-semibold text-white"
+        >
+          Crear una publicación
+        </a>
+      }
     </div>
   } @else {
-    <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
-      @for (post of publicaciones(); track post.documentId; let i = $index) {
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      @for (post of filteredPublicaciones(); track post.documentId; let i = $index) {
         @let color = avatarColor(post.owner?.username);
         <a
           [routerLink]="['/', 'comunidad', post.documentId]"
           [appScrollReveal]="(i % 2) * 80"
-          class="group card card-hover relative flex flex-col overflow-hidden rounded-3xl p-6"
+          class="group card card-hover relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 transition-all duration-300"
         >
-          <!-- Author-colored accent bar and a faded quote mark for a "conversation" feel. -->
-          <span class="absolute inset-y-0 left-0 w-1.5" [style.background-color]="color"></span>
+          <!-- Author-colored accent bar -->
+          <span class="absolute inset-y-0 left-0 w-2" [style.background-color]="color"></span>
           <fa-icon
             [icon]="faQuoteRight"
-            class="pointer-events-none absolute right-5 top-4 text-5xl opacity-10 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+            class="pointer-events-none absolute right-6 top-5 text-5xl opacity-10 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
             [style.color]="color"
           />
 
-          <div class="flex items-center gap-3">
-            <span
-              class="grid h-11 w-11 shrink-0 place-items-center rounded-full text-sm font-bold text-white shadow-md ring-4"
-              [style.background-color]="color"
-              [style.--tw-ring-color]="color + '26'"
-            >
-              {{ post.owner?.username?.[0] ?? '?' | uppercase }}
-            </span>
-            <div class="min-w-0">
-              <p class="truncate text-sm font-semibold text-altiba-dark">
-                {{ post.owner?.username ?? 'Usuario' }}
-              </p>
-              <p class="text-xs text-gray-400">{{ post.createdAt | date: 'd MMM yyyy' }}</p>
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span
+                  class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-sm font-bold text-white shadow-md ring-4"
+                  [style.background-color]="color"
+                  [style.--tw-ring-color]="color + '26'"
+                >
+                  {{ post.owner?.username?.[0] ?? '?' | uppercase }}
+                </span>
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-bold text-altiba-dark">
+                    {{ post.owner?.username ?? 'Usuario' }}
+                  </p>
+                  <p class="text-xs text-gray-400">{{ post.createdAt | date: 'd MMM yyyy' }}</p>
+                </div>
+              </div>
+
+              <!-- Interactive Actions (Heart Like & Share) -->
+              <div class="flex items-center gap-1.5" (click)="$event.stopPropagation()">
+                <button
+                  type="button"
+                  (click)="toggleLike($event, post.documentId)"
+                  class="grid h-8 w-8 place-items-center rounded-full transition-all cursor-pointer"
+                  [class.text-red-500]="isLiked(post.documentId)"
+                  [class.bg-red-50]="isLiked(post.documentId)"
+                  [class.text-gray-400]="!isLiked(post.documentId)"
+                  [class.hover:text-red-500]="!isLiked(post.documentId)"
+                  [class.hover:bg-gray-100]="!isLiked(post.documentId)"
+                  title="Me gusta"
+                >
+                  <fa-icon [icon]="faHeart" class="text-xs transition-transform" [class.scale-125]="isLiked(post.documentId)" />
+                </button>
+
+                <button
+                  type="button"
+                  (click)="copyPostLink($event, post.documentId)"
+                  class="grid h-8 w-8 place-items-center rounded-full text-gray-400 hover:text-altiba-green hover:bg-gray-100 transition-colors"
+                  title="Compartir publicación"
+                >
+                  <fa-icon [icon]="faShareNodes" class="text-xs" />
+                </button>
+              </div>
             </div>
+
+            <h2
+              class="mt-4 text-lg font-bold leading-snug text-altiba-dark transition-colors group-hover:text-altiba-green"
+            >
+              {{ post.titulo }}
+            </h2>
+            <p class="mt-2 line-clamp-3 text-sm text-gray-600 leading-relaxed">{{ post.contenido }}</p>
           </div>
 
-          <h2
-            class="mt-4 text-lg font-bold leading-snug text-altiba-dark transition-colors group-hover:text-altiba-green"
-          >
-            {{ post.titulo }}
-          </h2>
-          <p class="mt-1.5 line-clamp-3 flex-1 text-sm text-gray-500">{{ post.contenido }}</p>
-
-          <div class="mt-5 flex items-center justify-between gap-3">
+          <div class="mt-6 flex items-center justify-between gap-3 border-t border-gray-100 pt-4">
             <span
-              class="flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600"
+              class="flex items-center gap-1.5 rounded-full bg-gray-50 px-3 py-1 text-xs font-semibold text-gray-600"
             >
               <fa-icon [icon]="faComments" class="text-altiba-green" />
               {{ post.comentarios?.length ?? 0 }}
               {{ (post.comentarios?.length ?? 0) === 1 ? 'comentario' : 'comentarios' }}
             </span>
-            <span class="flex items-center gap-2 text-sm font-semibold text-altiba-green">
-              Participar
+
+            <span class="flex items-center gap-1.5 text-xs font-bold text-altiba-green group-hover:underline">
+              <span>Leer debate</span>
               <fa-icon
                 [icon]="faArrowRight"
                 class="transition-transform duration-300 group-hover:translate-x-1"

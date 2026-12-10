@@ -1,30 +1,99 @@
-<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-  <a
-    [routerLink]="['/', 'emprendimientos']"
-    class="flex w-fit items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-altiba-green"
-  >
-    <fa-icon [icon]="faArrowLeft" /> Volver a emprendimientos
-  </a>
+<div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+  <!-- Back navigation & actions -->
+  <div class="flex items-center justify-between gap-4">
+    <a
+      [routerLink]="['/', 'emprendimientos']"
+      class="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 transition-colors hover:text-altiba-green"
+    >
+      <fa-icon [icon]="faArrowLeft" /> Volver a emprendimientos
+    </a>
+
+    <!-- Social sharing & favorite actions -->
+    @if (producto()) {
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          (click)="toggleFavorite()"
+          class="flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-semibold shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          [class.text-red-500]="isFavorite()"
+          [class.border-red-200]="isFavorite()"
+          [class.bg-red-50]="isFavorite()"
+          [class.text-gray-600]="!isFavorite()"
+          title="Guardar en favoritos"
+        >
+          <fa-icon [icon]="faHeart" class="text-sm transition-transform duration-200" [class.scale-125]="isFavorite()" />
+          <span>{{ isFavorite() ? 'Guardado' : 'Favorito' }}</span>
+        </button>
+
+        <button
+          type="button"
+          (click)="copyLink()"
+          class="grid h-8 w-8 place-items-center rounded-full border border-gray-200 bg-white text-gray-600 hover:text-altiba-green hover:border-altiba-green transition-colors"
+          [title]="copied() ? '¡Copiado!' : 'Copiar enlace'"
+        >
+          <fa-icon [icon]="copied() ? faCheck : faShareNodes" class="text-xs" />
+        </button>
+
+        <button
+          type="button"
+          (click)="shareWhatsapp()"
+          class="grid h-8 w-8 place-items-center rounded-full bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white transition-colors"
+          title="Compartir por WhatsApp"
+        >
+          <fa-icon [icon]="faWhatsapp" class="text-sm" />
+        </button>
+
+        <button
+          type="button"
+          (click)="shareFacebook()"
+          class="grid h-8 w-8 place-items-center rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-colors"
+          title="Compartir en Facebook"
+        >
+          <fa-icon [icon]="faFacebookF" class="text-xs" />
+        </button>
+      </div>
+    }
+  </div>
 
   @if (loading()) {
-    <p class="mt-6 text-gray-500">Cargando...</p>
+    <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
+      <div class="aspect-4/3 rounded-3xl bg-gray-200 animate-pulse"></div>
+      <div class="space-y-4">
+        <div class="h-6 w-32 rounded-full bg-gray-200 animate-pulse"></div>
+        <div class="h-10 w-3/4 rounded-xl bg-gray-200 animate-pulse"></div>
+        <div class="h-8 w-1/3 rounded-xl bg-gray-200 animate-pulse"></div>
+        <div class="h-32 rounded-2xl bg-gray-200 animate-pulse"></div>
+      </div>
+    </div>
   } @else if (producto(); as producto) {
-    <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2">
-      <!-- Galería -->
+    <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 items-start">
+      <!-- Interactive Gallery -->
       <div>
-        <div class="relative aspect-4/3 overflow-hidden rounded-2xl bg-gray-100">
+        <div class="group relative aspect-4/3 overflow-hidden rounded-3xl bg-gray-100 shadow-md border border-gray-100">
           @if (imagenes().length > 0) {
             <img
               [src]="imagenes()[imagenActual()]"
               [alt]="producto.nombre"
-              class="absolute inset-0 h-full w-full object-cover"
+              (click)="lightboxOpen.set(true)"
+              class="absolute inset-0 h-full w-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-105"
             />
+
+            <!-- Expand icon -->
+            <button
+              type="button"
+              (click)="lightboxOpen.set(true)"
+              class="absolute right-3.5 top-3.5 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-black/70"
+              title="Ver imagen completa"
+            >
+              <fa-icon [icon]="faExpand" class="text-xs" />
+            </button>
+
             @if (imagenes().length > 1) {
               <button
                 type="button"
                 (click)="anterior()"
                 aria-label="Imagen anterior"
-                class="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
+                class="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white backdrop-blur-md transition-all hover:bg-black/70 hover:scale-110"
               >
                 <fa-icon [icon]="faChevronLeft" />
               </button>
@@ -32,11 +101,11 @@
                 type="button"
                 (click)="siguiente()"
                 aria-label="Imagen siguiente"
-                class="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
+                class="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white backdrop-blur-md transition-all hover:bg-black/70 hover:scale-110"
               >
                 <fa-icon [icon]="faChevronRight" />
               </button>
-              <span class="absolute bottom-3 right-3 rounded-full bg-black/50 px-2.5 py-0.5 text-xs text-white">
+              <span class="absolute bottom-3 right-3 rounded-full bg-black/50 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
                 {{ imagenActual() + 1 }} / {{ imagenes().length }}
               </span>
             }
@@ -47,16 +116,21 @@
           }
         </div>
 
+        <!-- Thumbnails row -->
         @if (imagenes().length > 1) {
-          <div class="mt-3 flex gap-2 overflow-x-auto pb-1">
+          <div class="mt-3 flex gap-2.5 overflow-x-auto pb-1 no-scrollbar">
             @for (url of imagenes(); track url; let i = $index) {
               <button
                 type="button"
                 (click)="imagenActual.set(i)"
                 [attr.aria-label]="'Ver imagen ' + (i + 1)"
-                class="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-colors"
+                class="relative h-18 w-24 shrink-0 overflow-hidden rounded-xl border-2 transition-all cursor-pointer"
                 [class.border-altiba-green]="i === imagenActual()"
+                [class.scale-105]="i === imagenActual()"
+                [class.shadow-md]="i === imagenActual()"
                 [class.border-transparent]="i !== imagenActual()"
+                [class.opacity-60]="i !== imagenActual()"
+                [class.hover:opacity-100]="i !== imagenActual()"
               >
                 <img [src]="url" alt="" class="absolute inset-0 h-full w-full object-cover" />
               </button>
@@ -65,103 +139,143 @@
         }
       </div>
 
-      <!-- Información -->
-      <div>
-        <a
-          [routerLink]="['/', 'emprendimientos']"
-          [queryParams]="{ categoria: producto.categoria }"
-          class="inline-block rounded-full bg-altiba-green/10 px-3 py-1 text-xs font-semibold text-altiba-green hover:bg-altiba-green/20"
-        >
-          {{ categoriaLabel(producto.categoria) }}
-        </a>
-        <h1 class="mt-3 text-3xl font-extrabold text-altiba-dark">{{ producto.nombre }}</h1>
-        <p class="mt-2 text-2xl font-bold text-altiba-green">{{ precio(producto.precio) }}</p>
+      <!-- Information & Actions card -->
+      <div class="card rounded-3xl p-6 sm:p-8 flex flex-col">
+        <div class="flex items-center justify-between gap-2">
+          <a
+            [routerLink]="['/', 'emprendimientos']"
+            [queryParams]="{ categoria: producto.categoria }"
+            class="inline-block rounded-full bg-altiba-green/10 px-3.5 py-1 text-xs font-bold text-altiba-green hover:bg-altiba-green/20 transition-colors"
+          >
+            {{ categoriaLabel(producto.categoria) }}
+          </a>
 
-        <div class="mt-4 flex flex-col gap-2 text-sm text-gray-500">
+          @if (producto.destacado) {
+            <span class="rounded-full bg-amber-100 text-amber-800 px-3 py-0.5 text-xs font-bold">
+              ★ Destacado
+            </span>
+          }
+        </div>
+
+        <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-altiba-dark">{{ producto.nombre }}</h1>
+        <p class="mt-2 text-3xl font-extrabold text-altiba-green">{{ precio(producto.precio) }}</p>
+
+        <div class="mt-4 flex flex-wrap gap-4 text-sm text-gray-500 border-b border-gray-100 pb-4">
           @if (producto.ubicacion) {
-            <p class="flex items-center gap-2">
-              <fa-icon [icon]="faLocationDot" class="w-4 text-gray-400" /> {{ producto.ubicacion }}
+            <p class="flex items-center gap-1.5">
+              <fa-icon [icon]="faLocationDot" class="text-altiba-green" /> {{ producto.ubicacion }}
             </p>
           }
           @if (producto.owner?.username; as username) {
-            <p class="flex items-center gap-2">
-              <fa-icon [icon]="faUser" class="w-4 text-gray-400" /> Publicado por
-              <span class="font-medium text-altiba-dark">{{ username }}</span>
+            <p class="flex items-center gap-1.5">
+              <fa-icon [icon]="faUser" class="text-gray-400" /> Publicado por
+              <span class="font-semibold text-altiba-dark">{{ username }}</span>
             </p>
           }
         </div>
 
         @if (descripcion()) {
-          <div class="mt-6 border-t border-gray-100 pt-6">
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-gray-400">Descripción</h2>
-            <p class="mt-2 whitespace-pre-line text-altiba-dark/90">{{ descripcion() }}</p>
+          <div class="mt-5 flex-1">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400">Descripción</h2>
+            <p class="mt-2 whitespace-pre-line text-sm text-altiba-dark/90 leading-relaxed">{{ descripcion() }}</p>
           </div>
         }
 
+        <!-- Interactive Direct Contact -->
         @if (contacto(); as c) {
-          <div class="mt-6 rounded-2xl bg-altiba-green/5 p-5">
-            <p class="text-sm font-semibold text-altiba-green-dark">¿Te interesa? Contacta al emprendedor</p>
+          <div class="mt-6 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-altiba-green/10 to-teal-500/10 p-5 border border-emerald-500/20">
+            <p class="text-sm font-bold text-altiba-dark">¿Te interesa este emprendimiento?</p>
+            <p class="text-xs text-gray-600 mt-0.5">Contacta de inmediato al productor de manera directa y segura.</p>
+
             @if (c.href) {
               <a
                 [href]="c.href"
                 target="_blank"
                 rel="noopener"
-                class="mt-3 inline-flex items-center gap-2 rounded-full btn-primary px-5 py-2.5 text-sm font-semibold text-white"
+                class="mt-3 inline-flex items-center gap-2 rounded-full btn-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-altiba-green/30 hover:scale-102 active:scale-95 transition-transform"
               >
                 @switch (c.tipo) {
                   @case ('whatsapp') {
-                    <fa-icon [icon]="faWhatsapp" /> Escribir por WhatsApp
+                    <fa-icon [icon]="faWhatsapp" class="text-base" /> Contactar por WhatsApp
                   }
                   @case ('correo') {
-                    <fa-icon [icon]="faEnvelope" /> Enviar correo
+                    <fa-icon [icon]="faEnvelope" /> Enviar un correo
                   }
                   @default {
-                    <fa-icon [icon]="faPhone" /> Contactar
+                    <fa-icon [icon]="faPhone" /> Llamar al {{ c.value }}
                   }
                 }
               </a>
-              <p class="mt-2 text-xs text-gray-500">{{ c.value }}</p>
-            } @else {
-              <p class="mt-2 font-semibold text-altiba-dark">{{ c.value }}</p>
             }
           </div>
         }
 
+        <!-- Owner controls -->
         @if (isOwner()) {
-          <div class="mt-6 flex gap-2">
+          <div class="mt-6 flex items-center gap-2 pt-4 border-t border-gray-100">
             <a
               [routerLink]="['/', 'emprendimientos', producto.documentId, 'editar']"
-              class="flex items-center gap-1.5 rounded-full border border-gray-200 px-4 py-2 text-sm font-medium text-altiba-dark hover:bg-gray-50"
+              class="flex items-center gap-1.5 rounded-full border border-gray-300 px-4 py-2 text-xs font-semibold text-altiba-dark hover:bg-gray-100 transition-colors"
             >
-              <fa-icon [icon]="faPen" /> Editar
+              <fa-icon [icon]="faPen" /> Editar producto
             </a>
             <button
               type="button"
               (click)="remove()"
-              class="flex items-center gap-1.5 rounded-full border border-red-100 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
+              class="flex items-center gap-1.5 rounded-full border border-red-200 px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
             >
-              <fa-icon [icon]="faTrash" /> Eliminar
+              <fa-icon [icon]="faTrash" /> Eliminar producto
             </button>
           </div>
-        }
-
-        @if (errorMessage()) {
-          <p class="mt-4 text-sm text-red-600">{{ errorMessage() }}</p>
         }
       </div>
     </div>
 
+    <!-- Related items -->
     @if (relacionados().length > 0) {
-      <section class="mt-14">
-        <h2 class="section-title text-xl font-bold text-altiba-dark">Más en {{ categoriaLabel(producto.categoria) }}</h2>
-        <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <section class="mt-16">
+        <div class="flex items-center justify-between">
+          <h2 class="section-title text-xl font-bold text-altiba-dark">
+            Más en {{ categoriaLabel(producto.categoria) }}
+          </h2>
+          <a
+            [routerLink]="['/', 'emprendimientos']"
+            [queryParams]="{ categoria: producto.categoria }"
+            class="text-xs font-semibold text-altiba-green hover:underline"
+          >
+            Ver todos en esta categoría &rarr;
+          </a>
+        </div>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           @for (otro of relacionados(); track otro.documentId) {
             <app-producto-card [producto]="otro" />
           }
         </div>
       </section>
     }
-  } @else {
-    <p class="mt-6 text-red-600">{{ errorMessage() }}</p>
+  }
+
+  <!-- Lightbox Modal for Image Fullscreen -->
+  @if (lightboxOpen() && imagenes().length > 0) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fade-in"
+      (click)="lightboxOpen.set(false)"
+    >
+      <button
+        type="button"
+        (click)="lightboxOpen.set(false)"
+        class="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+        aria-label="Cerrar modal"
+      >
+        <fa-icon [icon]="faXmark" class="text-xl" />
+      </button>
+
+      <img
+        [src]="imagenes()[imagenActual()]"
+        alt="Foto completa"
+        class="max-h-[85vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl"
+        (click)="$event.stopPropagation()"
+      />
+    </div>
   }
 </div>

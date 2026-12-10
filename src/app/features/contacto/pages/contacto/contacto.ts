@@ -20,8 +20,7 @@ interface RedSocial {
 }
 
 /**
- * TODO: falta el correo real y los enlaces de redes sociales — reemplazar
- * cuando se tengan.
+ * TODO: faltan los enlaces de redes sociales — reemplazar cuando se tengan.
  */
 @Component({
   selector: 'app-contacto',

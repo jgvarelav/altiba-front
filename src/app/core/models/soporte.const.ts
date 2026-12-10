@@ -1,6 +1,6 @@
 /** Admin contact used by the Contacto page and the navbar's "Soporte" menu. */
 export const SOPORTE = {
-  email: 'contacto@altibaconectalab.com',
+  email: 'altibacontacto@gmail.com',
   telefono: '301 699 1037',
   /** International format without "+" or spaces, as wa.me and tel: links expect. */
   telefonoIntl: '573016991037',

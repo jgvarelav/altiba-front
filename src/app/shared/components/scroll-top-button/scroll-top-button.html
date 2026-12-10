@@ -1,13 +1,39 @@
 <button
   type="button"
   (click)="scrollToTop()"
+  [title]="'Volver arriba (' + scrollProgress() + '%)'"
   aria-label="Volver arriba"
-  class="fixed bottom-6 right-6 z-30 grid h-11 w-11 place-items-center rounded-full btn-primary text-white shadow-altiba-green/30 transition-all duration-300 hover:-translate-y-1 active:scale-95"
+  class="fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full bg-altiba-dark text-white shadow-xl transition-all duration-300 hover:scale-110 hover:bg-altiba-green active:scale-95 group"
   [class.opacity-0]="!visible()"
   [class.pointer-events-none]="!visible()"
-  [class.translate-y-3]="!visible()"
+  [class.translate-y-4]="!visible()"
   [class.opacity-100]="visible()"
   [class.translate-y-0]="visible()"
 >
-  <fa-icon [icon]="faArrowUp" />
+  <!-- Circular scroll progress ring -->
+  <svg class="absolute inset-0 h-full w-full -rotate-90 pointer-events-none p-0.5" viewBox="0 0 44 44">
+    <circle
+      cx="22"
+      cy="22"
+      r="18"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      class="text-white/20"
+    />
+    <circle
+      cx="22"
+      cy="22"
+      r="18"
+      fill="none"
+      stroke="var(--color-altiba-green)"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-dasharray="113.1"
+      [style.stroke-dashoffset]="strokeDashoffset()"
+      class="transition-all duration-150 ease-out"
+    />
+  </svg>
+
+  <fa-icon [icon]="faArrowUp" class="relative text-sm transition-transform duration-200 group-hover:-translate-y-0.5" />
 </button>

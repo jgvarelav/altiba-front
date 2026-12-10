@@ -34,10 +34,22 @@
       }
     </nav>
 
-    <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+    <!-- Below lg these actions live in the sidebar, so the header only shows
+         the menu button and the logo and never overflows on phones. -->
+    <div class="ml-auto hidden shrink-0 items-center gap-2 lg:flex">
+      <!-- Search trigger on screens where the input is hidden -->
+      <a
+        [routerLink]="['/', 'buscar']"
+        class="grid h-10 w-10 place-items-center rounded-full text-altiba-dark/80 hover:bg-gray-100 2xl:hidden"
+        title="Buscar (Ctrl+K)"
+        aria-label="Abrir buscador"
+      >
+        <fa-icon [icon]="faMagnifyingGlass" />
+      </a>
+
       <!-- Search: live suggestions while typing; Enter opens the full results page. -->
       <div class="relative hidden 2xl:block" (appClickOutside)="searchOpen.set(false)">
-        <form (submit)="submitSearch($event)" role="search">
+        <form (submit)="submitSearch($event)" role="search" class="relative">
           <fa-icon
             [icon]="faMagnifyingGlass"
             class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
@@ -48,10 +60,15 @@
             (input)="onSearchInput($any($event.target).value)"
             (focus)="onSearchFocus()"
             (keydown.escape)="searchOpen.set(false)"
-            placeholder="Buscar emprendimientos, eventos..."
+            placeholder="Buscar en Altiba..."
             aria-label="Buscar en el sitio"
-            class="w-60 rounded-full form-field py-2 pl-9 pr-3 text-sm text-altiba-dark placeholder:text-gray-400"
+            class="w-64 rounded-full form-field py-2 pl-9 pr-14 text-sm text-altiba-dark placeholder:text-gray-400 transition-all focus:w-80"
           />
+          <kbd
+            class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[10px] font-semibold text-gray-400"
+          >
+            Ctrl K
+          </kbd>
         </form>
 
         @if (searchOpen() && searchQuery().trim()) {
@@ -100,13 +117,6 @@
           </div>
         }
       </div>
-      <a
-        [routerLink]="['/', 'buscar']"
-        class="grid h-10 w-10 place-items-center rounded-full text-altiba-dark hover:bg-gray-100 2xl:hidden"
-        aria-label="Buscar"
-      >
-        <fa-icon [icon]="faMagnifyingGlass" />
-      </a>
 
       <!-- Soporte: contact the site administrator. -->
       <div class="relative" (appClickOutside)="supportOpen.set(false)">
@@ -126,7 +136,7 @@
           <div class="absolute right-0 z-50 mt-2 w-72 overflow-hidden rounded-2xl card shadow-xl">
             <div class="bg-altiba-banner px-4 py-4 text-white">
               <p class="flex items-center gap-2 font-bold">
-                <fa-icon [icon]="faHeadset" class="text-altiba-green" /> Soporte
+                <fa-icon [icon]="faHeadset" class="text-altiba-teal" /> Soporte
               </p>
               <p class="mt-1 text-xs text-white/75">
                 ¿Tienes un problema o una duda? Escríbele al administrador.

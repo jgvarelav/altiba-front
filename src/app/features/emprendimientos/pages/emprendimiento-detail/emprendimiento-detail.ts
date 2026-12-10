@@ -12,8 +12,13 @@ import {
   faStore,
   faTrash,
   faUser,
+  faHeart,
+  faShareNodes,
+  faCheck,
+  faExpand,
+  faXmark,
 } from '@fortawesome/free-solid-svg-icons';
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+import { faWhatsapp, faFacebookF } from '@fortawesome/free-brands-svg-icons';
 import { ProductoApi } from '../../services/producto-api';
 import { AuthService } from '../../../../core/services/auth';
 import { Producto } from '../../../../core/models/producto.model';
@@ -22,6 +27,9 @@ import { blocksToText } from '../../../../core/utils/strapi-blocks';
 import { contactoHref } from '../../../../shared/utils/contacto-href';
 import { environment } from '../../../../../environments/environment';
 import { ProductoCard } from '../../components/producto-card/producto-card';
+import { ToastService } from '../../../../shared/components/toast/toast.service';
+
+const FAVORITES_KEY = 'altiba_favoritos';
 
 @Component({
   selector: 'app-emprendimiento-detail',
@@ -31,6 +39,7 @@ import { ProductoCard } from '../../components/producto-card/producto-card';
 export class EmprendimientoDetail {
   private readonly productoApi = inject(ProductoApi);
   private readonly authService = inject(AuthService);
+  private readonly toast = inject(ToastService);
   private readonly router = inject(Router);
 
   readonly documentId = input.required<string>();
@@ -41,6 +50,9 @@ export class EmprendimientoDetail {
   readonly loading = signal(true);
   readonly errorMessage = signal<string | null>(null);
   readonly imagenActual = signal(0);
+  readonly lightboxOpen = signal(false);
+  readonly isFavorite = signal(false);
+  readonly copied = signal(false);
 
   readonly imagenes = computed(() =>
     (this.producto()?.imagenes ?? []).map((img) => this.apiUrl + img.url),
@@ -75,6 +87,12 @@ export class EmprendimientoDetail {
   readonly faTrash = faTrash;
   readonly faUser = faUser;
   readonly faWhatsapp = faWhatsapp;
+  readonly faFacebookF = faFacebookF;
+  readonly faHeart = faHeart;
+  readonly faShareNodes = faShareNodes;
+  readonly faCheck = faCheck;
+  readonly faExpand = faExpand;
+  readonly faXmark = faXmark;
 
   constructor() {
     effect(() => this.load(this.documentId()));
@@ -84,6 +102,7 @@ export class EmprendimientoDetail {
     this.loading.set(true);
     this.errorMessage.set(null);
     this.imagenActual.set(0);
+    this.checkFavorite(documentId);
 
     this.productoApi.getByDocumentId(documentId).subscribe({
       next: (producto) => {
@@ -96,6 +115,54 @@ export class EmprendimientoDetail {
         this.loading.set(false);
       },
     });
+  }
+
+  private checkFavorite(docId: string): void {
+    try {
+      const favs: string[] = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
+      this.isFavorite.set(favs.includes(docId));
+    } catch {
+      this.isFavorite.set(false);
+    }
+  }
+
+  toggleFavorite(): void {
+    try {
+      const docId = this.documentId();
+      let favs: string[] = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
+      if (favs.includes(docId)) {
+        favs = favs.filter((id) => id !== docId);
+        this.isFavorite.set(false);
+        this.toast.show('Eliminado de tus favoritos', 'info');
+      } else {
+        favs.push(docId);
+        this.isFavorite.set(true);
+        this.toast.show('¡Guardado en tus favoritos!', 'success');
+      }
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
+    } catch {
+      // storage unavailable
+    }
+  }
+
+  copyLink(): void {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+      this.copied.set(true);
+      this.toast.show('¡Enlace copiado al portapapeles!');
+      setTimeout(() => this.copied.set(false), 2500);
+    });
+  }
+
+  shareWhatsapp(): void {
+    const title = this.producto()?.nombre ?? 'Emprendimiento en Altiba';
+    const text = encodeURIComponent(`¡Mira este emprendimiento en Altiba Conecta Lab: "${title}"!\n${window.location.href}`);
+    window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+  }
+
+  shareFacebook(): void {
+    const url = encodeURIComponent(window.location.href);
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
   }
 
   private loadRelacionados(producto: Producto): void {
@@ -114,11 +181,6 @@ export class EmprendimientoDetail {
     return `$${Number(value).toLocaleString('es-CO')}`;
   }
 
-  firstImageUrl(producto: Producto): string | null {
-    const first = producto.imagenes?.[0];
-    return first ? this.apiUrl + first.url : null;
-  }
-
   anterior(): void {
     const total = this.imagenes().length;
     this.imagenActual.update((i) => (i - 1 + total) % total);
@@ -134,8 +196,11 @@ export class EmprendimientoDetail {
       return;
     }
     this.productoApi.remove(producto.documentId).subscribe({
-      next: () => this.router.navigateByUrl('/emprendimientos'),
-      error: () => this.errorMessage.set('No pudimos eliminar el emprendimiento.'),
+      next: () => {
+        this.toast.show('Emprendimiento eliminado');
+        this.router.navigateByUrl('/emprendimientos');
+      },
+      error: () => this.toast.show('No pudimos eliminar el emprendimiento', 'error'),
     });
   }
 }

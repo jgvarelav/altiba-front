@@ -1,5 +1,6 @@
 export const environment = {
   production: true,
-  // TODO: replace with the real production Strapi URL when it's deployed.
-  apiUrl: 'http://localhost:1337',
+  // Same origin as the site: in production Caddy (see Caddyfile) forwards
+  // /api and /uploads to Strapi, so requests and image URLs stay relative.
+  apiUrl: '',
 };

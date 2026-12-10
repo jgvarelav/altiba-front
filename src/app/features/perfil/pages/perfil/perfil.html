@@ -1,0 +1,242 @@
+<div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+  @if (currentUser(); as user) {
+    <!-- User Header Profile Card -->
+    <div class="card rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-altiba-dark via-altiba-dark-2 to-altiba-forest text-white shadow-xl relative overflow-hidden">
+      <div class="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-altiba-green/20 blur-3xl"></div>
+
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative">
+        <div class="flex items-center gap-4">
+          <div class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-altiba-green text-2xl font-black text-white shadow-lg ring-4 ring-white/10 uppercase">
+            {{ user.username[0] }}
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white">{{ user.username }}</h1>
+              <span class="rounded-full bg-altiba-green/20 px-3 py-0.5 text-xs font-bold text-altiba-green border border-altiba-green/30">
+                Miembro Activo
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-white/70 mt-1">{{ user.email }}</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <a
+            [routerLink]="['/', 'emprendimientos', 'crear']"
+            class="flex items-center gap-2 rounded-full btn-primary px-5 py-2.5 text-xs font-bold text-white shadow-md hover:scale-105 active:scale-95 transition-transform"
+          >
+            <fa-icon [icon]="faPlus" />
+            <span>Publicar producto</span>
+          </a>
+
+          <button
+            type="button"
+            (click)="logout()"
+            class="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition-colors cursor-pointer"
+            title="Cerrar sesión"
+          >
+            <fa-icon [icon]="faRightFromBracket" />
+            <span class="hidden sm:inline">Salir</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Navigation Tabs -->
+    <div class="mt-8 flex items-center gap-2 border-b border-gray-200 pb-3 overflow-x-auto no-scrollbar">
+      <button
+        type="button"
+        (click)="activeTab.set('emprendimientos')"
+        class="flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0"
+        [class.bg-altiba-dark]="activeTab() === 'emprendimientos'"
+        [class.text-white]="activeTab() === 'emprendimientos'"
+        [class.bg-gray-100]="activeTab() !== 'emprendimientos'"
+        [class.text-gray-600]="activeTab() !== 'emprendimientos'"
+      >
+        <fa-icon [icon]="faBriefcase" />
+        <span>Mis Emprendimientos</span>
+        <span class="rounded-full px-2 py-0.5 text-[10px] bg-white/20" [class.bg-gray-200]="activeTab() !== 'emprendimientos'">
+          {{ misProductos().length }}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        (click)="activeTab.set('publicaciones')"
+        class="flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0"
+        [class.bg-altiba-dark]="activeTab() === 'publicaciones'"
+        [class.text-white]="activeTab() === 'publicaciones'"
+        [class.bg-gray-100]="activeTab() !== 'publicaciones'"
+        [class.text-gray-600]="activeTab() !== 'publicaciones'"
+      >
+        <fa-icon [icon]="faComments" />
+        <span>Mis Publicaciones</span>
+        <span class="rounded-full px-2 py-0.5 text-[10px] bg-white/20" [class.bg-gray-200]="activeTab() !== 'publicaciones'">
+          {{ misPublicaciones().length }}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        (click)="activeTab.set('favoritos')"
+        class="flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0"
+        [class.bg-altiba-dark]="activeTab() === 'favoritos'"
+        [class.text-white]="activeTab() === 'favoritos'"
+        [class.bg-gray-100]="activeTab() !== 'favoritos'"
+        [class.text-gray-600]="activeTab() !== 'favoritos'"
+      >
+        <fa-icon [icon]="faHeart" class="text-red-400" />
+        <span>Guardados / Favoritos</span>
+        <span class="rounded-full px-2 py-0.5 text-[10px] bg-white/20" [class.bg-gray-200]="activeTab() !== 'favoritos'">
+          {{ favoritos().length }}
+        </span>
+      </button>
+    </div>
+
+    <!-- Tab 1: Mis Emprendimientos -->
+    @if (activeTab() === 'emprendimientos') {
+      <div class="mt-6">
+        @if (loading()) {
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @for (n of [1, 2, 3]; track n) {
+              <app-skeleton-card type="producto" />
+            }
+          </div>
+        } @else if (misProductos().length === 0) {
+          <div class="rounded-3xl border border-dashed border-gray-200 bg-white p-12 text-center">
+            <fa-icon [icon]="faBriefcase" class="text-4xl text-gray-300" />
+            <h3 class="mt-4 text-lg font-bold text-altiba-dark">Aún no has publicado ningún emprendimiento</h3>
+            <p class="mt-1 text-sm text-gray-500 max-w-sm mx-auto">
+              Da a conocer tus productos, artesanías o servicios al público y a la comunidad de Altiba.
+            </p>
+            <a
+              [routerLink]="['/', 'emprendimientos', 'crear']"
+              class="mt-5 inline-flex items-center gap-2 rounded-full btn-primary px-5 py-2.5 text-xs font-bold text-white shadow-md hover:scale-105 transition-transform"
+            >
+              <fa-icon [icon]="faPlus" />
+              <span>Publicar mi primer producto</span>
+            </a>
+          </div>
+        } @else {
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @for (producto of misProductos(); track producto.documentId) {
+              <app-producto-card [producto]="producto">
+                <div class="flex items-center gap-2 p-3 border-t border-gray-100 bg-gray-50/50">
+                  <a
+                    [routerLink]="['/', 'emprendimientos', producto.documentId, 'editar']"
+                    class="flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-altiba-dark hover:bg-gray-100 transition-colors"
+                  >
+                    <fa-icon [icon]="faPen" /> Editar
+                  </a>
+                  <button
+                    type="button"
+                    (click)="deleteProduct(producto)"
+                    class="flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                  >
+                    <fa-icon [icon]="faTrash" /> Eliminar
+                  </button>
+                </div>
+              </app-producto-card>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Tab 2: Mis Publicaciones -->
+    @if (activeTab() === 'publicaciones') {
+      <div class="mt-6">
+        @if (misPublicaciones().length === 0) {
+          <div class="rounded-3xl border border-dashed border-gray-200 bg-white p-12 text-center">
+            <fa-icon [icon]="faComments" class="text-4xl text-gray-300" />
+            <h3 class="mt-4 text-lg font-bold text-altiba-dark">No has creado publicaciones en el foro</h3>
+            <p class="mt-1 text-sm text-gray-500 max-w-sm mx-auto">
+              Inicia una conversación, plantea una pregunta o comparte una experiencia de innovación.
+            </p>
+            <a
+              [routerLink]="['/', 'comunidad', 'crear']"
+              class="mt-5 inline-flex items-center gap-2 rounded-full btn-primary px-5 py-2.5 text-xs font-bold text-white shadow-md hover:scale-105 transition-transform"
+            >
+              <fa-icon [icon]="faPlus" />
+              <span>Crear publicación</span>
+            </a>
+          </div>
+        } @else {
+          <div class="flex flex-col gap-4">
+            @for (post of misPublicaciones(); track post.documentId) {
+              <div class="card rounded-2xl p-5 border border-gray-100 shadow-xs flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                  <p class="text-xs text-gray-400 font-semibold">{{ post.createdAt | date: 'd MMMM yyyy' }}</p>
+                  <h3 class="text-base font-bold text-altiba-dark truncate mt-0.5">{{ post.titulo }}</h3>
+                  <p class="text-xs text-gray-500 line-clamp-1 mt-1">{{ post.contenido }}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a
+                    [routerLink]="['/', 'comunidad', post.documentId]"
+                    class="rounded-full bg-gray-100 hover:bg-altiba-green hover:text-white px-3 py-1.5 text-xs font-semibold text-altiba-dark transition-colors"
+                  >
+                    Ver debate &rarr;
+                  </a>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Tab 3: Favoritos -->
+    @if (activeTab() === 'favoritos') {
+      <div class="mt-6">
+        @if (favoritos().length === 0) {
+          <div class="rounded-3xl border border-dashed border-gray-200 bg-white p-12 text-center">
+            <fa-icon [icon]="faHeart" class="text-4xl text-gray-300" />
+            <h3 class="mt-4 text-lg font-bold text-altiba-dark">No tienes emprendimientos guardados</h3>
+            <p class="mt-1 text-sm text-gray-500 max-w-sm mx-auto">
+              Explora el catálogo y pulsa el botón del corazón para guardar tus emprendimientos favoritos y consultarlos cuando quieras.
+            </p>
+            <a
+              [routerLink]="['/', 'emprendimientos']"
+              class="mt-5 inline-block rounded-full btn-primary px-5 py-2.5 text-xs font-bold text-white"
+            >
+              Explorar catálogo
+            </a>
+          </div>
+        } @else {
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @for (producto of favoritos(); track producto.documentId) {
+              <app-producto-card [producto]="producto" />
+            }
+          </div>
+        }
+      </div>
+    }
+  } @else {
+    <!-- Not Logged In State -->
+    <div class="mx-auto max-w-xl card rounded-3xl p-8 sm:p-12 text-center shadow-lg border border-gray-100">
+      <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-altiba-green/10 text-altiba-green text-3xl">
+        <fa-icon [icon]="faLock" />
+      </div>
+
+      <h1 class="mt-4 text-2xl font-extrabold text-altiba-dark">Accede a tu cuenta de Altiba</h1>
+      <p class="mt-2 text-sm text-gray-500 leading-relaxed">
+        Inicia sesión para gestionar tus emprendimientos, consultar tus favoritos y participar activamente en los debates de la comunidad.
+      </p>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a
+          [routerLink]="['/', 'login']"
+          class="w-full sm:w-auto rounded-full btn-primary px-6 py-3 text-sm font-bold text-white shadow-md hover:scale-105 active:scale-95 transition-transform"
+        >
+          Iniciar sesión
+        </a>
+        <a
+          [routerLink]="['/', 'registro']"
+          class="w-full sm:w-auto rounded-full bg-gray-100 px-6 py-3 text-sm font-bold text-altiba-dark hover:bg-gray-200 transition-colors"
+        >
+          Registrarme gratis
+        </a>
+      </div>
+    </div>
+  }
+</div>

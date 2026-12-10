@@ -32,7 +32,7 @@
 }
 
 .board-cell.is-out {
-  background: #f8faf7;
+  background: #f8faf9;
 }
 
 .board-cell.is-out .board-day {
@@ -76,7 +76,7 @@
   padding: 0.55rem 0.45rem 0.4rem;
   border-radius: 2px;
   background: var(--note-bg);
-  color: #1f2a22;
+  color: #0b221f;
   font-size: 0.72rem;
   font-weight: 800;
   line-height: 1.15;

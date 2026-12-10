@@ -5,15 +5,15 @@
   color-scheme: light;
 }
 
-/* Soft brand-colored washes plus a faint dot grid, fixed to the viewport, so pages
-   never sit on a flat gray. */
+/* Soft brand-colored washes plus a faint dot grid, fixed to the viewport,
+   harmonized with the Altiba logo palette (Teal #4ABDAC, Coral #FC4A1A, Gold #FFB600). */
 body {
-  background-color: #f6f8f4;
+  background-color: #f8faf9;
   background-image:
-    radial-gradient(rgb(15 36 24 / 0.05) 1px, transparent 1px),
-    radial-gradient(circle at 0% 0%, rgb(111 168 52 / 0.1), transparent 40%),
-    radial-gradient(circle at 100% 35%, rgb(41 171 226 / 0.08), transparent 40%),
-    radial-gradient(circle at 30% 100%, rgb(217 164 65 / 0.09), transparent 45%);
+    radial-gradient(rgb(11 34 31 / 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 0% 0%, rgb(74 189 172 / 0.12), transparent 42%),
+    radial-gradient(circle at 100% 35%, rgb(252 74 26 / 0.08), transparent 40%),
+    radial-gradient(circle at 30% 100%, rgb(255 182 0 / 0.09), transparent 45%);
   background-size:
     22px 22px,
     auto,
@@ -24,13 +24,19 @@ body {
 }
 
 @theme {
-  --color-altiba-dark: #0f2418;
-  --color-altiba-dark-2: #16311f;
-  --color-altiba-green: #6fa834;
-  --color-altiba-green-dark: #4f7d24;
-  --color-altiba-gold: #d9a441;
-  --color-altiba-forest: #1f3d2b;
-  --color-altiba-cyan: #29abe2;
+  --color-altiba-dark: #0b221f;
+  --color-altiba-dark-2: #12302c;
+  --color-altiba-teal: #4abdac;
+  --color-altiba-teal-dark: #27887a;
+  --color-altiba-green: #238576;
+  --color-altiba-green-dark: #19665b;
+  --color-altiba-coral: #fc4a1a;
+  --color-altiba-coral-dark: #d6370c;
+  --color-altiba-orange: #fc4a1a;
+  --color-altiba-gold: #ffb600;
+  --color-altiba-gold-dark: #d99b00;
+  --color-altiba-forest: #143833;
+  --color-altiba-cyan: #4abdac;
   --color-altiba-purple: #7b5ea7;
 
   --animate-float: float 3s ease-in-out infinite;
@@ -86,27 +92,32 @@ body {
   }
 }
 
-/* Hero/banner background shared by every page header: a sober diagonal from
-   near-black green to a muted, desaturated forest/slate tone, with one faint
-   glow for depth. The darkest stop sits behind the text side (top-left) to keep
-   white text legible. */
+/* Hero/banner background shared by every page header: vibrant, luminous Teal
+   gradient directly matching the logo and icon (#4ABDAC), eliminating all legacy
+   olive/green tones. */
 @utility bg-altiba-banner {
-  background-color: var(--color-altiba-dark);
+  background-color: #124d45;
   background-image:
-    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px),
     radial-gradient(
-      circle at 90% 10%,
-      color-mix(in srgb, var(--color-altiba-green) 18%, transparent),
-      transparent 50%
+      circle at 88% 20%,
+      rgb(74 189 172 / 0.55),
+      transparent 55%
     ),
     radial-gradient(
-      circle at 5% 100%,
-      color-mix(in srgb, var(--color-altiba-cyan) 12%, transparent),
+      circle at 8% 85%,
+      rgb(74 189 172 / 0.35),
       transparent 45%
     ),
-    linear-gradient(135deg, #08140d 0%, var(--color-altiba-dark) 35%, #24392f 75%, #33463f 100%);
+    radial-gradient(
+      circle at 50% 50%,
+      rgb(74 189 172 / 0.18),
+      transparent 60%
+    ),
+    linear-gradient(135deg, #0f443d 0%, #15574e 35%, #1f7367 70%, #2a8e80 100%);
   background-size:
     20px 20px,
+    auto,
     auto,
     auto,
     auto;
@@ -120,13 +131,13 @@ body {
 /* Raised white surface: hairline border + layered soft shadow. */
 @utility card {
   background-color: white;
-  border: 1px solid rgb(15 36 24 / 0.06);
+  border: 1px solid rgb(11 34 31 / 0.06);
   box-shadow:
-    0 1px 2px rgb(15 36 24 / 0.04),
-    0 10px 28px -14px rgb(15 36 24 / 0.22);
+    0 1px 2px rgb(11 34 31 / 0.04),
+    0 10px 28px -14px rgb(11 34 31 / 0.18);
 }
 
-/* Lift + green-tinted glow on hover. Uses `translate` (not `transform`) so it never
+/* Lift + teal-tinted glow on hover. Uses `translate` (not `transform`) so it never
    fights the scroll-reveal directive's inline transform. */
 @utility card-hover {
   transition:
@@ -136,24 +147,25 @@ body {
 
   &:hover {
     translate: 0 -6px;
-    border-color: color-mix(in srgb, var(--color-altiba-green) 35%, transparent);
+    border-color: color-mix(in srgb, var(--color-altiba-teal) 45%, transparent);
     box-shadow:
-      0 2px 4px rgb(15 36 24 / 0.05),
-      0 26px 40px -18px color-mix(in srgb, var(--color-altiba-green) 55%, transparent);
+      0 2px 4px rgb(11 34 31 / 0.05),
+      0 26px 40px -18px color-mix(in srgb, var(--color-altiba-teal) 45%, transparent);
   }
 }
 
+/* Call-to-action button powered by the logo's vibrant coral (#FC4A1A). */
 @utility btn-primary {
-  background-color: var(--color-altiba-green);
+  background-color: var(--color-altiba-coral);
   background-image: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--color-altiba-green) 85%, white),
-    var(--color-altiba-green-dark)
+    #ff6138,
+    var(--color-altiba-coral)
   );
   color: white;
   box-shadow:
-    0 8px 18px -8px color-mix(in srgb, var(--color-altiba-green) 85%, transparent),
-    inset 0 1px 0 rgb(255 255 255 / 0.25);
+    0 8px 18px -8px color-mix(in srgb, var(--color-altiba-coral) 75%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.3);
   transition:
     translate 200ms,
     box-shadow 200ms,
@@ -161,10 +173,10 @@ body {
 
   &:hover:not(:disabled) {
     translate: 0 -2px;
-    filter: brightness(1.06);
+    filter: brightness(1.08);
     box-shadow:
-      0 14px 26px -10px color-mix(in srgb, var(--color-altiba-green) 90%, transparent),
-      inset 0 1px 0 rgb(255 255 255 / 0.25);
+      0 14px 26px -10px color-mix(in srgb, var(--color-altiba-coral) 85%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.3);
   }
 
   &:disabled {
@@ -173,22 +185,48 @@ body {
   }
 }
 
+/* Secondary button utility powered by the logo's teal (#4ABDAC). */
+@utility btn-teal {
+  background-color: var(--color-altiba-green);
+  background-image: linear-gradient(
+    135deg,
+    #3dbca9,
+    var(--color-altiba-green)
+  );
+  color: white;
+  box-shadow:
+    0 8px 18px -8px color-mix(in srgb, var(--color-altiba-teal) 75%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.3);
+  transition:
+    translate 200ms,
+    box-shadow 200ms,
+    filter 200ms;
+
+  &:hover:not(:disabled) {
+    translate: 0 -2px;
+    filter: brightness(1.08);
+    box-shadow:
+      0 14px 26px -10px color-mix(in srgb, var(--color-altiba-teal) 85%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+}
+
 @utility form-field {
   background-color: white;
-  border: 1px solid rgb(15 36 24 / 0.12);
-  box-shadow: inset 0 1px 2px rgb(15 36 24 / 0.05);
+  border: 1px solid rgb(11 34 31 / 0.12);
+  box-shadow: inset 0 1px 2px rgb(11 34 31 / 0.05);
   transition:
     border-color 150ms,
     box-shadow 150ms;
 
   &:focus {
     outline: none;
-    border-color: var(--color-altiba-green);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-altiba-green) 18%, transparent);
+    border-color: var(--color-altiba-teal);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-altiba-teal) 22%, transparent);
   }
 }
 
-/* Section heading with a short gradient accent bar underneath. */
+/* Section heading with the logo's 3-color signature gradient bar (Coral, Teal, Gold). */
 @utility section-title {
   position: relative;
   padding-bottom: 0.5rem;
@@ -198,10 +236,10 @@ body {
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 2.5rem;
+    width: 2.75rem;
     height: 0.25rem;
     border-radius: 9999px;
-    background: linear-gradient(90deg, var(--color-altiba-green), var(--color-altiba-gold));
+    background: linear-gradient(90deg, var(--color-altiba-coral), var(--color-altiba-teal), var(--color-altiba-gold));
   }
 
   &.text-center::after {

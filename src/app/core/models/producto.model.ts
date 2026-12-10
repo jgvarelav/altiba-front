@@ -31,6 +31,8 @@ export interface Producto {
   destacado: boolean;
   imagenes?: StrapiMedia[];
   owner?: { id: number; username: string } | null;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface ProductoInput {

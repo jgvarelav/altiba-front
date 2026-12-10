@@ -1,5 +1,7 @@
+<!-- Hero Section with Background Video and Interactive Controls -->
 <section class="relative overflow-hidden bg-altiba-banner">
   <video
+    #heroVideo
     class="pointer-events-none absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
     src="assets/videos/video_home.MP4"
     autoplay
@@ -11,15 +13,37 @@
     aria-hidden="true"
   ></video>
   <div
-    class="pointer-events-none absolute inset-0 bg-linear-to-r from-altiba-dark/55 via-altiba-dark/35 to-altiba-dark/20"
+    class="pointer-events-none absolute inset-0 bg-linear-to-r from-altiba-dark/65 via-altiba-dark/45 to-altiba-dark/25"
   ></div>
+
+  <!-- Interactive Hero Video Controls (Play/Pause & Mute/Unmute) -->
+  <div class="absolute right-5 bottom-8 z-20 hidden sm:flex items-center gap-2 bg-black/40 backdrop-blur-md p-1.5 rounded-full border border-white/10">
+    <button
+      type="button"
+      (click)="toggleVideoPlay()"
+      class="grid h-8 w-8 place-items-center rounded-full bg-white/20 text-white hover:bg-white/40 transition-colors cursor-pointer"
+      [title]="isVideoPlaying() ? 'Pausar video' : 'Reproducir video'"
+      aria-label="Control de reproducción"
+    >
+      <fa-icon [icon]="isVideoPlaying() ? faPause : faPlay" class="text-xs" />
+    </button>
+    <button
+      type="button"
+      (click)="toggleVideoMute()"
+      class="grid h-8 w-8 place-items-center rounded-full bg-white/20 text-white hover:bg-white/40 transition-colors cursor-pointer"
+      [title]="isVideoMuted() ? 'Activar sonido' : 'Silenciar'"
+      aria-label="Control de audio"
+    >
+      <fa-icon [icon]="isVideoMuted() ? faVolumeXmark : faVolumeHigh" class="text-xs" />
+    </button>
+  </div>
 
   <div
     class="relative flex min-h-[30rem] flex-col justify-center gap-8 px-4 py-12 sm:px-6 lg:min-h-[38rem] lg:flex-row lg:items-center lg:justify-between lg:py-16 lg:pl-24 lg:pr-6 xl:pl-26 xl:pr-8"
   >
     <div class="w-fit max-w-2xl [text-shadow:0_2px_12px_rgb(0_0_0/0.55)]">
       <p class="text-4xl font-extrabold leading-tight text-white sm:text-5xl">ALTIBA</p>
-      <p class="text-3xl font-extrabold leading-tight text-altiba-green sm:text-4xl">CONECTA LAB</p>
+      <p class="text-3xl font-extrabold leading-tight text-altiba-teal sm:text-4xl">CONECTA LAB</p>
 
       <p class="mt-4 w-0 min-w-full text-lg text-white/90">
         Conectamos personas, ideas y oportunidades para el desarrollo rural e innovador.
@@ -46,7 +70,7 @@
       <ul class="flex flex-col gap-5">
         <li class="group flex items-start gap-3">
           <span
-            class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-altiba-green transition-transform group-hover:scale-110 group-hover:bg-altiba-green/20"
+            class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-altiba-teal transition-transform group-hover:scale-110 group-hover:bg-altiba-teal/20"
           >
             <fa-icon [icon]="faUserGroup" />
           </span>
@@ -57,7 +81,7 @@
         </li>
         <li class="group flex items-start gap-3">
           <span
-            class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-altiba-green transition-transform group-hover:scale-110 group-hover:bg-altiba-green/20"
+            class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-altiba-gold transition-transform group-hover:scale-110 group-hover:bg-altiba-gold/20"
           >
             <fa-icon [icon]="faGraduationCap" />
           </span>
@@ -68,7 +92,7 @@
         </li>
         <li class="group flex items-start gap-3">
           <span
-            class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-altiba-green transition-transform group-hover:scale-110 group-hover:bg-altiba-green/20"
+            class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-altiba-coral transition-transform group-hover:scale-110 group-hover:bg-altiba-coral/20"
           >
             <fa-icon [icon]="faRocket" />
           </span>
@@ -82,6 +106,7 @@
   </div>
 </section>
 
+<!-- Categorías destacadas con el diseño planetario original -->
 <section [appScrollReveal]="0" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
   <h2 class="section-title text-lg font-bold text-altiba-dark">Categorías destacadas</h2>
 
@@ -151,6 +176,7 @@
   </div>
 </section>
 
+<!-- Emprendimientos destacados -->
 <section [appScrollReveal]="0" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
   <div class="flex items-center justify-between">
     <h2 class="section-title text-lg font-bold text-altiba-dark">Emprendimientos destacados</h2>
@@ -173,126 +199,195 @@
   }
 </section>
 
-<section class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
+<!-- Eventos y Noticias Interactivos -->
+<section class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-10 sm:px-6 lg:grid-cols-3 lg:px-8">
   <div
     [appScrollReveal]="0"
-    class="rounded-2xl card card-hover p-5 lg:col-span-1"
+    class="rounded-3xl card p-6 shadow-sm border border-gray-100 lg:col-span-2 flex flex-col justify-between"
   >
-    <div class="flex items-center justify-between">
-      <h2 class="section-title font-bold text-altiba-dark">Próximos eventos</h2>
-      <a
-        [routerLink]="['/', 'eventos']"
-        class="text-sm font-medium text-altiba-green hover:underline"
-        >Ver todos</a
-      >
-    </div>
-    <ul class="mt-4 flex flex-col gap-4">
-      @if (proximosEventos().length === 0) {
-        <p class="text-sm text-gray-400">No hay eventos programados por ahora.</p>
-      }
-      @for (evento of proximosEventos(); track evento.documentId) {
-        <li
-          (click)="openEvento(evento)"
-          class="group flex cursor-pointer items-start gap-3 rounded-lg p-1.5 transition-colors hover:bg-altiba-green/5"
+    <div class="flex items-center justify-between gap-4">
+      <!-- Tabs switcher -->
+      <div class="flex items-center gap-2 bg-gray-100 p-1 rounded-2xl">
+        <button
+          type="button"
+          (click)="activeTab.set('eventos')"
+          class="flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer"
+          [class.bg-white]="activeTab() === 'eventos'"
+          [class.text-altiba-dark]="activeTab() === 'eventos'"
+          [class.shadow-xs]="activeTab() === 'eventos'"
+          [class.text-gray-500]="activeTab() !== 'eventos'"
         >
+          <fa-icon [icon]="faCalendarDays" />
+          <span>Próximos Eventos</span>
+        </button>
+        <button
+          type="button"
+          (click)="activeTab.set('noticias')"
+          class="flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer"
+          [class.bg-white]="activeTab() === 'noticias'"
+          [class.text-altiba-dark]="activeTab() === 'noticias'"
+          [class.shadow-xs]="activeTab() === 'noticias'"
+          [class.text-gray-500]="activeTab() !== 'noticias'"
+        >
+          <fa-icon [icon]="faNewspaper" />
+          <span>Últimas Noticias</span>
+        </button>
+      </div>
+
+      <a
+        [routerLink]="activeTab() === 'eventos' ? ['/', 'eventos'] : ['/', 'noticias']"
+        class="text-xs font-semibold text-altiba-green hover:underline hidden sm:inline"
+      >
+        Ver todos &rarr;
+      </a>
+    </div>
+
+    <!-- Tab 1: Eventos -->
+    @if (activeTab() === 'eventos') {
+      <div class="mt-6 flex flex-col gap-3">
+        @if (proximosEventos().length === 0) {
+          <p class="text-sm text-gray-400 py-6 text-center">No hay eventos programados por ahora.</p>
+        }
+        @for (evento of proximosEventos(); track evento.documentId) {
           <div
-            class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-altiba-green/10 text-center leading-none transition-transform group-hover:scale-105"
+            (click)="openEvento(evento)"
+            class="group flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-gray-100 bg-gray-50/50 p-3.5 transition-all hover:bg-white hover:shadow-md hover:border-altiba-green/40 hover:-translate-y-0.5"
           >
-            <span class="block text-sm font-bold text-altiba-green">{{
-              eventoDiaMes(evento.fecha).day
-            }}</span>
-            <span class="block text-[10px] font-semibold text-altiba-green/80">{{
-              eventoDiaMes(evento.fecha).month
-            }}</span>
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div
+                class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-altiba-green/10 text-center leading-none transition-transform group-hover:scale-105"
+              >
+                <span class="block text-sm font-extrabold text-altiba-green">{{
+                  eventoDiaMes(evento.fecha).day
+                }}</span>
+                <span class="block text-[10px] font-bold text-altiba-green/80 uppercase">{{
+                  eventoDiaMes(evento.fecha).month
+                }}</span>
+              </div>
+              <div class="min-w-0">
+                <p class="truncate text-sm font-bold text-altiba-dark transition-colors group-hover:text-altiba-green">
+                  {{ evento.titulo }}
+                </p>
+                <p class="text-xs text-gray-500">
+                  {{ evento.ubicacion ?? 'Virtual' }} • {{ eventoHora(evento.fecha) }}
+                </p>
+              </div>
+            </div>
+
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-gray-400 group-hover:bg-altiba-green group-hover:text-white transition-colors text-xs shadow-xs">
+              <fa-icon [icon]="faArrowRight" />
+            </span>
           </div>
-          <div>
-            <p
-              class="text-sm font-semibold text-altiba-dark transition-colors group-hover:text-altiba-green"
-            >
-              {{ evento.titulo }}
-            </p>
-            <p class="text-xs text-gray-500">
-              {{ evento.ubicacion ?? 'Virtual' }} • {{ eventoHora(evento.fecha) }}
-            </p>
-          </div>
-        </li>
-      }
-    </ul>
+        }
+      </div>
+    }
+
+    <!-- Tab 2: Noticias -->
+    @if (activeTab() === 'noticias') {
+      <div class="mt-6 flex flex-col gap-3">
+        @if (ultimasNoticias().length === 0) {
+          <p class="text-sm text-gray-400 py-6 text-center">No hay noticias publicadas recientemente.</p>
+        }
+        @for (noticia of ultimasNoticias(); track noticia.documentId) {
+          <a
+            [routerLink]="['/', 'noticias', noticia.documentId]"
+            class="group flex items-center justify-between gap-4 rounded-2xl border border-gray-100 bg-gray-50/50 p-3.5 transition-all hover:bg-white hover:shadow-md hover:border-altiba-green/40 hover:-translate-y-0.5"
+          >
+            <div class="min-w-0">
+              <p class="truncate text-sm font-bold text-altiba-dark transition-colors group-hover:text-altiba-green">
+                {{ noticia.titulo }}
+              </p>
+              <p class="mt-0.5 line-clamp-1 text-xs text-gray-500">
+                {{ noticia.descripcion }}
+              </p>
+            </div>
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-gray-400 group-hover:bg-altiba-green group-hover:text-white transition-colors text-xs shadow-xs">
+              <fa-icon [icon]="faArrowRight" />
+            </span>
+          </a>
+        }
+      </div>
+    }
   </div>
 
   <div
     [appScrollReveal]="80"
-    class="relative flex flex-col justify-center overflow-hidden rounded-2xl bg-altiba-banner p-6 lg:col-span-2"
+    class="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-altiba-banner p-6 text-white shadow-xl"
   >
     <div
-      class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-altiba-green/10 blur-2xl"
+      class="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-altiba-teal/30 blur-2xl"
     ></div>
-    <h2 class="text-xl font-bold text-white">¿Eres emprendedor?</h2>
-    <p class="mt-2 max-w-md text-sm text-white/80">
-      Publica tus productos, conecta con aliados y haz crecer tu negocio.
-    </p>
-    <a
-      [routerLink]="['/', 'perfil']"
-      class="relative mt-4 w-fit rounded-full btn-primary px-5 py-2.5 text-sm font-semibold text-white active:scale-95"
-    >
-      Regístrate ahora
-    </a>
-  </div>
 
-  <div
-    [appScrollReveal]="160"
-    class="flex flex-col rounded-2xl card card-hover p-5 lg:col-span-1"
-  >
-    <div class="flex items-center gap-2">
-      <span
-        class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-altiba-green/10 text-altiba-green"
-      >
-        <fa-icon [icon]="faCircleInfo" />
+    <div>
+      <span class="inline-block rounded-full bg-altiba-gold/20 px-3 py-1 text-xs font-bold text-altiba-gold mb-3">
+        Comunidad Altiba
       </span>
-      <h2 class="section-title font-bold text-altiba-dark">¿Quiénes somos?</h2>
+      <h3 class="text-2xl font-extrabold leading-tight">¿Tienes un emprendimiento en la región?</h3>
+      <p class="mt-2 text-sm text-white/80 leading-relaxed">
+        Publica tus productos, visibiliza tu proceso productivo y conéctate con compradores y aliados.
+      </p>
     </div>
-    <p class="mt-3 flex-1 text-sm text-gray-500">
-      Conectamos emprendimientos innovadores con consumidores mediante contenido audiovisual y
-      tecnología.
-    </p>
-    <a
-      [routerLink]="['/', 'sobre-nosotros']"
-      class="mt-4 text-sm font-medium text-altiba-green hover:underline"
-    >
-      Conocer más
-    </a>
+
+    <div class="mt-6 flex flex-col gap-2.5">
+      <a
+        [routerLink]="['/', 'emprendimientos', 'crear']"
+        class="rounded-full btn-primary px-5 py-3 text-center text-sm font-bold text-white shadow-lg hover:scale-102 transition-transform"
+      >
+        Publicar mi emprendimiento
+      </a>
+      <a
+        [routerLink]="['/', 'sobre-nosotros']"
+        class="rounded-full bg-white/10 px-5 py-2.5 text-center text-xs font-semibold text-white hover:bg-white/20 transition-colors"
+      >
+        Conocer el proyecto Altiba
+      </a>
+    </div>
   </div>
 </section>
 
-<section [appScrollReveal]="0" class="bg-altiba-green/10">
+<!-- Impact Metrics -->
+<section [appScrollReveal]="0" class="border-t border-gray-100 bg-white/60 backdrop-blur-xs py-10">
   <div
-    class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8"
+    class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:grid-cols-2 lg:grid-cols-4 sm:px-6 lg:px-8"
   >
-    <div class="flex items-center gap-3 text-altiba-dark">
-      <fa-icon [icon]="faUserGroup" class="text-2xl text-altiba-green" />
-      <p class="text-sm">
-        <span class="block text-lg font-bold">Más de 200</span>
-        emprendimientos conectados
-      </p>
+    <div class="flex items-center gap-4 rounded-2xl bg-white p-5 border border-gray-100 shadow-xs hover:shadow-md hover:border-altiba-coral/30 transition-all group">
+      <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-altiba-coral/10 text-altiba-coral group-hover:scale-110 transition-transform">
+        <fa-icon [icon]="faUserGroup" class="text-xl" />
+      </div>
+      <div>
+        <span class="block text-2xl font-extrabold text-altiba-dark">+200</span>
+        <span class="text-xs text-gray-500 font-medium">Emprendedores y productores</span>
+      </div>
     </div>
-    <div class="flex items-center gap-3 text-altiba-dark">
-      <fa-icon [icon]="faUsers" class="text-2xl text-altiba-green" />
-      <p class="text-sm">
-        <span class="block font-bold">Alianzas que</span>
-        transforman nuestro territorio
-      </p>
+
+    <div class="flex items-center gap-4 rounded-2xl bg-white p-5 border border-gray-100 shadow-xs hover:shadow-md hover:border-altiba-teal/30 transition-all group">
+      <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-altiba-teal/10 text-altiba-teal group-hover:scale-110 transition-transform">
+        <fa-icon [icon]="faRocket" class="text-xl" />
+      </div>
+      <div>
+        <span class="block text-2xl font-extrabold text-altiba-dark">5 Líneas</span>
+        <span class="text-xs text-gray-500 font-medium">Agro, artesanía, turismo y más</span>
+      </div>
     </div>
-    <div class="flex items-center gap-3 text-altiba-dark">
-      <fa-icon [icon]="faLightbulb" class="text-2xl text-altiba-green" />
-      <p class="text-sm">
-        <span class="block font-bold">Innovación y tecnología</span>
-        para el desarrollo rural sostenible
-      </p>
+
+    <div class="flex items-center gap-4 rounded-2xl bg-white p-5 border border-gray-100 shadow-xs hover:shadow-md hover:border-altiba-gold/30 transition-all group">
+      <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-altiba-gold/10 text-altiba-gold group-hover:scale-110 transition-transform">
+        <fa-icon [icon]="faLightbulb" class="text-xl" />
+      </div>
+      <div>
+        <span class="block text-2xl font-extrabold text-altiba-dark">100%</span>
+        <span class="text-xs text-gray-500 font-medium">Innovación rural sostenible</span>
+      </div>
     </div>
-    <div class="grid place-items-center rounded-xl bg-altiba-dark p-4 text-center">
-      <p class="text-sm font-semibold italic text-white">
-        "Conectamos talento rural con oportunidades reales."
-      </p>
+
+    <div class="flex items-center gap-4 rounded-2xl bg-altiba-dark p-5 text-white shadow-md group">
+      <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-altiba-teal group-hover:scale-110 transition-transform">
+        <fa-icon [icon]="faCircleInfo" class="text-xl" />
+      </div>
+      <div>
+        <span class="block text-sm font-bold text-altiba-teal">Caldas & Boyacá</span>
+        <span class="text-xs text-white/70">Conectando talento con oportunidades</span>
+      </div>
     </div>
   </div>
 </section>
