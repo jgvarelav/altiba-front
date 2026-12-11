@@ -11,7 +11,7 @@ import {
 import { faWhatsapp, faFacebookF } from '@fortawesome/free-brands-svg-icons';
 import { NoticiaApi } from '../../../../core/services/noticia-api';
 import { Noticia } from '../../../../core/models/noticia.model';
-import { environment } from '../../../../../environments/environment';
+import { mediaUrl } from '../../../../core/utils/media-url';
 import { noticiaFechaLarga } from '../../utils/noticia-format';
 import { ToastService } from '../../../../shared/components/toast/toast.service';
 
@@ -26,7 +26,6 @@ export class NoticiaDetail {
 
   readonly documentId = input.required<string>();
 
-  readonly apiUrl = environment.apiUrl;
   readonly noticia = signal<Noticia | null>(null);
   readonly loading = signal(true);
   readonly errorMessage = signal<string | null>(null);
@@ -95,6 +94,6 @@ export class NoticiaDetail {
   }
 
   imagenUrl(noticia: Noticia): string | null {
-    return noticia.imagen ? this.apiUrl + noticia.imagen.url : null;
+    return mediaUrl(noticia.imagen, 'large');
   }
 }

@@ -8,7 +8,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { EventoApi } from '../../../../core/services/evento-api';
 import { Evento } from '../../../../core/models/evento.model';
-import { environment } from '../../../../../environments/environment';
+import { mediaUrl } from '../../../../core/utils/media-url';
 import { eventoDiaMes, eventoHora, mesAnio } from '../../utils/evento-format';
 import { openEventoDetail, openEventosDelDia } from '../../utils/evento-popup';
 import { ScrollRevealDirective } from '../../../../shared/utils/scroll-reveal.directive';
@@ -22,7 +22,6 @@ import { EventosBoard, MesVisible } from '../../components/eventos-board/eventos
 export class EventosList {
   private readonly eventoApi = inject(EventoApi);
 
-  readonly apiUrl = environment.apiUrl;
   readonly eventos = signal<Evento[]>([]);
   readonly loading = signal(true);
   readonly errorMessage = signal<string | null>(null);
@@ -69,7 +68,7 @@ export class EventosList {
   }
 
   openDia(eventos: Evento[]): void {
-    openEventosDelDia(eventos, this.apiUrl);
+    openEventosDelDia(eventos);
   }
 
   irAEvento(evento: Evento): void {
@@ -85,11 +84,11 @@ export class EventosList {
   }
 
   imagenUrl(evento: Evento): string | null {
-    return evento.imagen ? this.apiUrl + evento.imagen.url : null;
+    return mediaUrl(evento.imagen, 'small');
   }
 
   openDetail(evento: Evento): void {
-    openEventoDetail(evento, this.apiUrl);
+    openEventoDetail(evento);
   }
 
   private monthOf(date: Date): MesVisible {

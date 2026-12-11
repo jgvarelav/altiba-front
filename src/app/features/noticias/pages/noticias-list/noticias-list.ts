@@ -4,7 +4,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faArrowRight, faNewspaper } from '@fortawesome/free-solid-svg-icons';
 import { NoticiaApi } from '../../../../core/services/noticia-api';
 import { Noticia } from '../../../../core/models/noticia.model';
-import { environment } from '../../../../../environments/environment';
+import { mediaUrl } from '../../../../core/utils/media-url';
 import { noticiaDiaMes, noticiaFechaLarga } from '../../utils/noticia-format';
 import { ScrollRevealDirective } from '../../../../shared/utils/scroll-reveal.directive';
 
@@ -16,7 +16,6 @@ import { ScrollRevealDirective } from '../../../../shared/utils/scroll-reveal.di
 export class NoticiasList {
   private readonly noticiaApi = inject(NoticiaApi);
 
-  readonly apiUrl = environment.apiUrl;
   readonly noticias = signal<Noticia[]>([]);
   readonly loading = signal(true);
   readonly errorMessage = signal<string | null>(null);
@@ -46,6 +45,6 @@ export class NoticiasList {
   }
 
   imagenUrl(noticia: Noticia): string | null {
-    return noticia.imagen ? this.apiUrl + noticia.imagen.url : null;
+    return mediaUrl(noticia.imagen, 'small');
   }
 }

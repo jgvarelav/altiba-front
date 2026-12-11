@@ -25,7 +25,7 @@ import { Producto } from '../../../../core/models/producto.model';
 import { CATEGORIAS } from '../../../../core/models/categorias.const';
 import { blocksToText } from '../../../../core/utils/strapi-blocks';
 import { contactoHref } from '../../../../shared/utils/contacto-href';
-import { environment } from '../../../../../environments/environment';
+import { mediaUrl } from '../../../../core/utils/media-url';
 import { ProductoCard } from '../../components/producto-card/producto-card';
 import { ToastService } from '../../../../shared/components/toast/toast.service';
 
@@ -44,7 +44,6 @@ export class EmprendimientoDetail {
 
   readonly documentId = input.required<string>();
 
-  readonly apiUrl = environment.apiUrl;
   readonly producto = signal<Producto | null>(null);
   readonly relacionados = signal<Producto[]>([]);
   readonly loading = signal(true);
@@ -55,7 +54,7 @@ export class EmprendimientoDetail {
   readonly copied = signal(false);
 
   readonly imagenes = computed(() =>
-    (this.producto()?.imagenes ?? []).map((img) => this.apiUrl + img.url),
+    (this.producto()?.imagenes ?? []).map((img) => mediaUrl(img, 'large')!),
   );
   readonly descripcion = computed(() => blocksToText(this.producto()?.descripcion));
   readonly isOwner = computed(() => {

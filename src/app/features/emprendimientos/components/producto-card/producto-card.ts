@@ -15,7 +15,7 @@ import { Producto } from '../../../../core/models/producto.model';
 import { CategoriaApi } from '../../../../core/services/categoria-api';
 import { CATEGORIAS } from '../../../../core/models/categorias.const';
 import { resolveCategoriaIcon } from '../../../../core/utils/categoria-icon-map';
-import { environment } from '../../../../../environments/environment';
+import { mediaUrl } from '../../../../core/utils/media-url';
 import { ToastService } from '../../../../shared/components/toast/toast.service';
 
 @Component({
@@ -53,7 +53,7 @@ export class ProductoCard {
 
   readonly imageUrl = computed(() => {
     const first = this.producto().imagenes?.[0];
-    return first ? environment.apiUrl + first.url : null;
+    return mediaUrl(first, 'small');
   });
 
   readonly precio = computed(() => `$${Number(this.producto().precio).toLocaleString('es-CO')}`);

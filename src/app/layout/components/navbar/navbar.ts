@@ -26,7 +26,6 @@ import { Evento } from '../../../core/models/evento.model';
 import { CATEGORIAS } from '../../../core/models/categorias.const';
 import { SOPORTE, soporteMailHref, soporteWhatsappHref } from '../../../core/models/soporte.const';
 import { openEventoDetail } from '../../../features/eventos/utils/evento-popup';
-import { environment } from '../../../../environments/environment';
 
 interface SearchHit {
   key: string;
@@ -187,7 +186,7 @@ export class Navbar {
   openHit(hit: SearchHit): void {
     this.searchOpen.set(false);
     if (hit.evento) {
-      openEventoDetail(hit.evento, environment.apiUrl);
+      openEventoDetail(hit.evento);
     } else if (hit.route) {
       this.router.navigate(hit.route);
     }

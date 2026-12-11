@@ -27,7 +27,6 @@ import { Noticia } from '../../core/models/noticia.model';
 import { resolveCategoriaIcon } from '../../core/utils/categoria-icon-map';
 import { eventoDiaMes, eventoHora } from '../eventos/utils/evento-format';
 import { openEventoDetail } from '../eventos/utils/evento-popup';
-import { environment } from '../../../environments/environment';
 import { ScrollRevealDirective } from '../../shared/utils/scroll-reveal.directive';
 import { ProductoCard } from '../emprendimientos/components/producto-card/producto-card';
 
@@ -45,7 +44,6 @@ export class HomeComponent {
   private readonly eventoApi = inject(EventoApi);
   private readonly noticiaApi = inject(NoticiaApi);
 
-  readonly apiUrl = environment.apiUrl;
 
   readonly faUserGroup = faUserGroup;
   readonly faUsers = faUsers;
@@ -136,6 +134,6 @@ export class HomeComponent {
   }
 
   openEvento(evento: Evento): void {
-    openEventoDetail(evento, this.apiUrl);
+    openEventoDetail(evento);
   }
 }

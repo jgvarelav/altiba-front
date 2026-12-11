@@ -1,5 +1,6 @@
 import { Evento } from '../../../core/models/evento.model';
 import { contactoHref } from '../../../shared/utils/contacto-href';
+import { mediaUrl } from '../../../core/utils/media-url';
 import { eventoFechaLarga, eventoFechaDia } from './evento-format';
 
 function escapeHtml(value: string): string {
@@ -23,8 +24,8 @@ function googleCalUrl(evento: Evento): string {
   }
 }
 
-function eventoHtml(evento: Evento, apiUrl: string, showTitle: boolean): string {
-  const imageUrl = evento.imagen ? apiUrl + evento.imagen.url : null;
+function eventoHtml(evento: Evento, showTitle: boolean): string {
+  const imageUrl = mediaUrl(evento.imagen, 'medium');
   const href = evento.contacto ? contactoHref(evento.contacto) : null;
   const calUrl = googleCalUrl(evento);
 
@@ -68,28 +69,28 @@ function eventoHtml(evento: Evento, apiUrl: string, showTitle: boolean): string 
   `;
 }
 
-export async function openEventoDetail(evento: Evento, apiUrl: string): Promise<void> {
+export async function openEventoDetail(evento: Evento): Promise<void> {
   const { default: Swal } = await import('sweetalert2');
 
   Swal.fire({
     title: escapeHtml(evento.titulo),
-    html: eventoHtml(evento, apiUrl, false),
+    html: eventoHtml(evento, false),
     confirmButtonText: 'Cerrar',
     confirmButtonColor: '#238576',
     width: 580,
   });
 }
 
-export async function openEventosDelDia(eventos: Evento[], apiUrl: string): Promise<void> {
+export async function openEventosDelDia(eventos: Evento[]): Promise<void> {
   if (eventos.length === 0) return;
-  if (eventos.length === 1) return openEventoDetail(eventos[0], apiUrl);
+  if (eventos.length === 1) return openEventoDetail(eventos[0]);
 
   const { default: Swal } = await import('sweetalert2');
   const separator = '<hr style="margin:20px 0;border:none;border-top:1px solid #e5e7eb" />';
 
   Swal.fire({
     title: `Eventos del ${escapeHtml(eventoFechaDia(eventos[0].fecha))}`,
-    html: eventos.map((evento) => eventoHtml(evento, apiUrl, true)).join(separator),
+    html: eventos.map((evento) => eventoHtml(evento, true)).join(separator),
     confirmButtonText: 'Cerrar',
     confirmButtonColor: '#238576',
     width: 580,

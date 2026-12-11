@@ -19,7 +19,8 @@ import {
 } from '../../../../core/services/search';
 import { Evento } from '../../../../core/models/evento.model';
 import { Noticia } from '../../../../core/models/noticia.model';
-import { environment } from '../../../../../environments/environment';
+import { StrapiMedia } from '../../../../core/models/producto.model';
+import { mediaUrl } from '../../../../core/utils/media-url';
 import { eventoDiaMes, eventoHora } from '../../../eventos/utils/evento-format';
 import { openEventoDetail } from '../../../eventos/utils/evento-popup';
 import { noticiaFechaLarga } from '../../../noticias/utils/noticia-format';
@@ -114,7 +115,7 @@ export class Buscar {
   }
 
   openEvento(evento: Evento): void {
-    openEventoDetail(evento, environment.apiUrl);
+    openEventoDetail(evento);
   }
 
   eventoDiaMes(fecha: string) {
@@ -129,7 +130,7 @@ export class Buscar {
     return noticiaFechaLarga(noticia.fecha);
   }
 
-  imagenUrl(item: { imagen?: { url: string } | null }): string | null {
-    return item.imagen ? environment.apiUrl + item.imagen.url : null;
+  imagenUrl(item: { imagen?: StrapiMedia | null }): string | null {
+    return mediaUrl(item.imagen, 'small');
   }
 }
